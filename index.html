@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>朴 가족 사주 해석서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1512;--paper:#f7f3ec;--gold:#b8860b;--gold-light:#d4a843;--water:#2471a3;--wood:#2d5016;--fire:#b22222;--earth:#8b7355;--metal:#5a5a6e;--cream:#faf6ef;--border:#d4c5a9;--dad:#c0392b;--mom:#8e44ad;--baby:#2471a3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
+.container{max-width:840px;margin:0 auto;padding:20px}
+.hero{text-align:center;padding:50px 20px;background:linear-gradient(180deg,var(--ink) 0%,#2a2118 100%);color:var(--paper);position:relative;overflow:hidden}
+.hero::before{content:'家';position:absolute;font-size:280px;opacity:0.03;font-family:'Noto Serif KR',serif;top:-30px;right:-20px;font-weight:900}
+.hero h1{font-family:'Noto Serif KR',serif;font-size:36px;color:var(--gold);letter-spacing:8px;margin-bottom:8px}
+.hero p{font-size:14px;color:#a09080;letter-spacing:2px}
+.section{padding:36px 24px;border-bottom:1px solid var(--border)}
+.section:last-child{border-bottom:none}
+.stitle{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.stitle .num{font-size:12px;color:var(--gold);border:1px solid var(--gold);padding:2px 8px;border-radius:20px;font-weight:500}
+.ssub{font-size:12px;color:#887;margin-bottom:20px;letter-spacing:1px}
+
+/* 가족 사주 카드 */
+.family-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.fcard{background:white;border-radius:14px;padding:20px;border:1px solid var(--border);position:relative;overflow:hidden}
+.fcard::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.fcard.dad::before{background:var(--dad)}.fcard.mom::before{background:var(--mom)}.fcard.baby::before{background:var(--baby)}
+.fcard-role{font-size:11px;letter-spacing:3px;color:#998;margin-bottom:6px}
+.fcard-name{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:900;margin-bottom:10px}
+.fcard-saju{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}
+.fpillar{text-align:center;padding:6px 2px;background:#faf8f4;border-radius:6px}
+.fpillar-label{font-size:8px;color:#aa9;letter-spacing:1px}
+.fpillar-gz{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:700}
+.fpillar-kr{font-size:10px;color:#887}
+.fcard-info{margin-top:10px;font-size:12px;color:#665;line-height:1.7}
+.fcard-info strong{color:var(--ink)}
+
+/* 오행 바 */
+.oh-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px}
+.oh-label{width:50px;text-align:right;font-weight:700}
+.oh-track{flex:1;height:18px;background:#eee;border-radius:9px;overflow:hidden;position:relative}
+.oh-fill{height:100%;border-radius:9px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:10px;color:white;font-weight:700}
+.oh-fill.wood{background:linear-gradient(90deg,#4a7c2e,#6ba344)}.oh-fill.fire{background:linear-gradient(90deg,#c0392b,#e74c3c)}.oh-fill.earth{background:linear-gradient(90deg,#8b7355,#a89070)}.oh-fill.metal{background:linear-gradient(90deg,#5a5a6e,#7a7a8e)}.oh-fill.water{background:linear-gradient(90deg,#2471a3,#3498db)}
+.oh-note{font-size:10px;color:#998;width:50px}
+
+/* 관계 화살표 */
+.rel-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
+.rel-card{background:white;border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;align-items:center;gap:16px}
+.rel-pair{display:flex;align-items:center;gap:8px;min-width:160px}
+.rel-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:white;font-weight:700}
+.rel-dot.dad{background:var(--dad)}.rel-dot.mom{background:var(--mom)}.rel-dot.baby{background:var(--baby)}
+.rel-arrow{font-size:18px;color:var(--gold)}
+.rel-text{flex:1;font-size:13px;color:#443}
+.rel-text strong{color:var(--ink)}
+.rel-badge{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.rel-good{background:#e8f5e0;color:var(--wood)}.rel-great{background:#fff3cd;color:var(--gold)}.rel-neutral{background:#f5f5f5;color:#777}
+
+/* 인사이트 카드 */
+.insight{background:white;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:16px 20px;margin:14px 0}
+.insight-title{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:4px}
+.insight-desc{font-size:13px;color:#554;line-height:1.8}
+
+/* 가족 팁 */
+.tip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
+.tip-card{background:white;border:1px solid var(--border);border-radius:12px;padding:18px}
+.tip-emoji{font-size:24px;margin-bottom:6px}
+.tip-title{font-weight:700;font-size:14px;margin-bottom:4px}
+.tip-desc{font-size:12px;color:#665;line-height:1.7}
+
+/* 배너 */
+.banner{background:linear-gradient(135deg,var(--ink),#2a2118);color:var(--paper);padding:36px 28px;border-radius:16px;margin:20px 0;text-align:center;position:relative;overflow:hidden}
+.banner::after{content:'家';position:absolute;font-size:180px;opacity:0.03;font-family:'Noto Serif KR',serif;bottom:-50px;right:-10px;font-weight:900}
+.banner-text{font-family:'Noto Serif KR',serif;font-size:15px;line-height:2.2;color:#d4c5a9}
+.banner-text strong{color:var(--gold)}
+
+.footer{text-align:center;padding:24px;font-size:10px;color:#aa9;line-height:1.8}
+.divider{border:none;border-top:1px dashed var(--border);margin:24px 0}
+
+@media(max-width:600px){.family-row{grid-template-columns:1fr}.rel-card{flex-direction:column;align-items:flex-start}.rel-pair{min-width:auto}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>朴家 사주 해석서</h1>
+  <p>민수 · 승연 · 해인이의 사주로 읽는 우리 가족 이야기</p>
+</div>
+
+<div class="container">
+
+<!-- 가족 사주 카드 -->
+<div class="section">
+  <div class="stitle"><span class="num">01</span> 우리 가족 사주</div>
+  <div class="ssub">세 사람의 사주를 한눈에</div>
+
+  <div class="family-row">
+    <div class="fcard dad">
+      <div class="fcard-role">아빠</div>
+      <div class="fcard-name">박민수</div>
+      <div class="fcard-saju">
+        <div class="fpillar"><div class="fpillar-label">년</div><div class="fpillar-gz">戊辰</div><div class="fpillar-kr">무진</div></div>
+        <div class="fpillar"><div class="fpillar-label">월</div><div class="fpillar-gz">乙丑</div><div class="fpillar-kr">을축</div></div>
+        <div class="fpillar"><div class="fpillar-label">일</div><div class="fpillar-gz">丙寅</div><div class="fpillar-kr">병인</div></div>
+        <div class="fpillar"><div class="fpillar-label">시</div><div class="fpillar-gz">甲午</div><div class="fpillar-kr">갑오</div></div>
+      </div>
+      <div class="fcard-info">
+        일간: <strong>丙(태양)</strong> — 밝고 열정적, 리더십<br>
+        신강 · 용신: <strong>토(土)</strong><br>
+        1989.01.06 정오
+      </div>
+    </div>
+
+    <div class="fcard mom">
+      <div class="fcard-role">엄마</div>
+      <div class="fcard-name">허승연</div>
+      <div class="fcard-saju">
+        <div class="fpillar"><div class="fpillar-label">년</div><div class="fpillar-gz">甲戌</div><div class="fpillar-kr">갑술</div></div>
+        <div class="fpillar"><div class="fpillar-label">월</div><div class="fpillar-gz">丙寅</div><div class="fpillar-kr">병인</div></div>
+        <div class="fpillar"><div class="fpillar-label">일</div><div class="fpillar-gz">甲申</div><div class="fpillar-kr">갑신</div></div>
+        <div class="fpillar"><div class="fpillar-label">시</div><div class="fpillar-gz">己巳</div><div class="fpillar-kr">기사</div></div>
+      </div>
+      <div class="fcard-info">
+        일간: <strong>甲(큰나무)</strong> — 곧고 성장지향적<br>
+        신약 · 용신: <strong>수(水)</strong><br>
+        1994.02.27 10:40
+      </div>
+    </div>
+
+    <div class="fcard baby">
+      <div class="fcard-role">아기</div>
+      <div class="fcard-name">朴海寅</div>
+      <div class="fcard-saju">
+        <div class="fpillar"><div class="fpillar-label">년</div><div class="fpillar-gz">丙午</div><div class="fpillar-kr">병오</div></div>
+        <div class="fpillar"><div class="fpillar-label">월</div><div class="fpillar-gz">辛卯</div><div class="fpillar-kr">신묘</div></div>
+        <div class="fpillar"><div class="fpillar-label">일</div><div class="fpillar-gz">癸卯</div><div class="fpillar-kr">계묘</div></div>
+        <div class="fpillar"><div class="fpillar-label">시</div><div class="fpillar-gz">庚申</div><div class="fpillar-kr">경신</div></div>
+      </div>
+      <div class="fcard-info">
+        일간: <strong>癸(이슬)</strong> — 총명하고 섬세<br>
+        신강 · 용신: <strong>목(木)</strong><br>
+        2026.03.30 17:10
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 가족 관계 -->
+<div class="section">
+  <div class="stitle"><span class="num">02</span> 가족 관계 분석</div>
+  <div class="ssub">세 사람의 일간(본질) 사이의 오행 관계</div>
+
+  <div class="rel-grid">
+
+    <div class="rel-card">
+      <div class="rel-pair"><div class="rel-dot mom">엄마</div><div class="rel-arrow">→</div><div class="rel-dot baby">해인</div></div>
+      <div class="rel-text"><strong>인성(나를 생해줌)</strong> — 엄마(木)가 아기(水)에게 물을 주는 나무. 엄마의 존재 자체가 아기를 키워주는 관계. <em>가장 자연스러운 모녀/모자 상성!</em></div>
+      <div class="rel-badge rel-great">★ 최고</div>
+    </div>
+
+    <div class="rel-card">
+      <div class="rel-pair"><div class="rel-dot baby">해인</div><div class="rel-arrow">→</div><div class="rel-dot mom">엄마</div></div>
+      <div class="rel-text"><strong>식상(내가 생함)</strong> — 아기(水)가 엄마(木)를 키워줌. 아기가 엄마에게 영감과 표현력을 선물하는 관계</div>
+      <div class="rel-badge rel-good">좋음</div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="rel-card">
+      <div class="rel-pair"><div class="rel-dot dad">아빠</div><div class="rel-arrow">→</div><div class="rel-dot baby">해인</div></div>
+      <div class="rel-text"><strong>관성(나를 극함)</strong> — 아빠(火)가 아기(水)를 다스림. 아빠가 규율과 사회성을 가르쳐주는 관계. 엄격하지만 아이를 성장시키는 힘</div>
+      <div class="rel-badge rel-neutral">자연스러움</div>
+    </div>
+
+    <div class="rel-card">
+      <div class="rel-pair"><div class="rel-dot baby">해인</div><div class="rel-arrow">→</div><div class="rel-dot dad">아빠</div></div>
+      <div class="rel-text"><strong>재성(내가 극함)</strong> — 아기(水)가 아빠(火)의 불을 식혀줌. 아기가 아빠에게 현실감각과 안정을 가져다 주는 관계</div>
+      <div class="rel-badge rel-good">좋음</div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="rel-card">
+      <div class="rel-pair"><div class="rel-dot dad">아빠</div><div class="rel-arrow">↔</div><div class="rel-dot mom">엄마</div></div>
+      <div class="rel-text"><strong>엄마(木)→아빠(火) = 식상(생해줌)</strong> / <strong>아빠(火)→엄마(木) = 인성(받음)</strong><br>나무가 불을 키우는 관계. 엄마가 아빠에게 에너지를 주고, 아빠는 그 에너지로 빛남</div>
+      <div class="rel-badge rel-good">상생</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">💡 가족 관계 핵심</div>
+    <div class="insight-desc">
+      이 가족은 <strong>木(엄마) → 火(아빠) → ... → 水(아기) → 木(엄마)</strong>로 오행이 순환하는 구조야.<br>
+      특히 <strong>엄마와 아기의 관계가 최고</strong>. 엄마 일간이 甲(木)이고 아기 용신이 木이라서, 엄마의 존재 자체가 아기에게 가장 필요한 기운이야.<br>
+      아빠는 아기에게 "규율"의 역할인데, 이건 나쁜 게 아니라 <strong>아빠가 사회성과 책임감을 자연스럽게 가르쳐주는 것</strong>을 의미해.
+    </div>
+  </div>
+</div>
+
+<!-- 부모 자녀궁 -->
+<div class="section">
+  <div class="stitle"><span class="num">03</span> 부모 자녀궁 해석</div>
+  <div class="ssub">아빠·엄마의 시주(자녀궁)가 암시하는 자녀상</div>
+
+  <div class="insight">
+    <div class="insight-title">👨 아빠의 자녀궁: 甲午 (갑오)</div>
+    <div class="insight-desc">
+      甲(큰나무) = 곧고 성장하는 자녀를 암시. 자녀가 <strong>독립적이고 리더십</strong>이 있을 것<br>
+      午(말) = 활발하고 열정적인 자녀<br><br>
+      → 해인이의 사주에 卯(木) 2개 + 이름 寅(木) = <strong>아빠가 바란 "성장하는 나무" 같은 아이와 일치!</strong>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">👩 엄마의 자녀궁: 己巳 (기사)</div>
+    <div class="insight-desc">
+      己(대지) = 따뜻하고 실속 있는 자녀를 암시. <strong>안정감 있고 온화한 아이</strong><br>
+      巳(뱀) = 지혜롭고 직관적인 자녀. 내면이 깊음<br><br>
+      → 해인이 일간 癸(이슬)의 <strong>총명함·직관력</strong>과 정확히 맞아. 엄마가 원했던 아이상과 일치
+    </div>
+  </div>
+</div>
+
+<!-- 가족 오행 밸런스 -->
+<div class="section">
+  <div class="stitle"><span class="num">04</span> 가족 오행 밸런스</div>
+  <div class="ssub">세 사주를 합쳐본 가족 전체의 기운 분포</div>
+
+  <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0">
+    <div class="oh-row"><div class="oh-label" style="color:var(--wood)">목(木)</div><div class="oh-track"><div class="oh-fill wood" style="width:70%">7.0</div></div><div class="oh-note" style="color:var(--wood);font-weight:700">30% ★</div></div>
+    <div class="oh-row"><div class="oh-label" style="color:var(--fire)">화(火)</div><div class="oh-track"><div class="oh-fill fire" style="width:56%">5.6</div></div><div class="oh-note">24%</div></div>
+    <div class="oh-row"><div class="oh-label" style="color:var(--earth)">토(土)</div><div class="oh-track"><div class="oh-fill earth" style="width:50%">5.0</div></div><div class="oh-note">22%</div></div>
+    <div class="oh-row"><div class="oh-label" style="color:var(--metal)">금(金)</div><div class="oh-track"><div class="oh-fill metal" style="width:39%">3.9</div></div><div class="oh-note">17%</div></div>
+    <div class="oh-row"><div class="oh-label" style="color:var(--water)">수(水)</div><div class="oh-track"><div class="oh-fill water" style="width:17%">1.7</div></div><div class="oh-note" style="color:var(--fire);font-weight:700">7% ▼</div></div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">📊 가족 오행 해석</div>
+    <div class="insight-desc">
+      <strong>木(30%)이 가장 강하고, 水(7%)가 가장 부족</strong>해.<br><br>
+      木이 강하다 = 가족 전체가 <strong>성장·변화·새로운 시도</strong>를 좋아하는 기질. 도전 정신이 강한 가족.<br>
+      水가 부족하다 = <strong>휴식·여유·깊은 대화</strong>가 가족에게 필요한 보충제.<br><br>
+      재밌는 건 <strong>해인이가 유일한 水 일간(癸)</strong>이라서, 이 아기가 가족에 Water 에너지를 채워주는 존재야.
+      해인이가 태어남으로써 가족의 오행 밸런스가 더 좋아지는 셈!
+    </div>
+  </div>
+</div>
+
+<!-- 용신 순환 -->
+<div class="section">
+  <div class="stitle"><span class="num">05</span> 가족 용신 순환</div>
+  <div class="ssub">세 사람이 서로에게 필요한 기운</div>
+
+  <div style="background:white;border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;margin:16px 0">
+    <div style="font-family:'Noto Serif KR',serif;font-size:15px;color:#554;line-height:2.4">
+      <span style="color:var(--dad);font-weight:700">아빠(丙/火)</span>의 용신은 <strong>土</strong><br>
+      <span style="color:var(--mom);font-weight:700">엄마(甲/木)</span>의 용신은 <strong>水</strong><br>
+      <span style="color:var(--baby);font-weight:700">해인(癸/水)</span>의 용신은 <strong>木</strong><br><br>
+      <span style="font-size:22px">🔄</span><br><br>
+      해인이의 용신 <strong>木</strong> = 엄마의 본질(甲/木)<br>
+      → <strong>엄마가 곁에 있는 것만으로 해인이에게 최고의 기운</strong><br><br>
+      엄마의 용신 <strong>水</strong> = 해인이의 본질(癸/水)<br>
+      → <strong>해인이가 존재 자체로 엄마에게 필요한 기운</strong><br><br>
+      <span style="background:linear-gradient(transparent 60%,#fef3c7 60%);font-weight:700;font-size:16px">
+        엄마와 해인이는 서로가 서로의 용신 — 최고의 모녀 상성
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- 개인별 오행 비교 -->
+<div class="section">
+  <div class="stitle"><span class="num">06</span> 개인별 오행 비교</div>
+
+  <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:center">
+      <thead>
+        <tr style="background:var(--ink);color:var(--gold)">
+          <th style="padding:10px">오행</th><th>아빠(丙/火)</th><th>엄마(甲/木)</th><th>해인(癸/水)</th><th>가족합계</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-weight:700;color:var(--wood);padding:8px">목(木)</td><td>2.9</td><td>2.7</td><td>1.4</td><td style="font-weight:700">7.0</td></tr>
+        <tr style="background:#faf8f4"><td style="font-weight:700;color:var(--fire)">화(火)</td><td>1.9</td><td>2.0</td><td>1.7</td><td style="font-weight:700">5.6</td></tr>
+        <tr><td style="font-weight:700;color:var(--earth)">토(土)</td><td>2.7</td><td>2.0</td><td>0.3</td><td style="font-weight:700">5.0</td></tr>
+        <tr style="background:#faf8f4"><td style="font-weight:700;color:var(--metal)">금(金)</td><td style="color:var(--fire)">0.1</td><td>1.1</td><td style="font-weight:700">2.7</td><td>3.9</td></tr>
+        <tr><td style="font-weight:700;color:var(--water)">수(水)</td><td style="color:var(--fire)">0.3</td><td style="color:var(--fire)">0.2</td><td>1.2</td><td style="color:var(--fire);font-weight:700">1.7</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <div class="insight-title">🔍 가족 보완 구조</div>
+    <div class="insight-desc">
+      아빠는 金·水가 거의 없고, 엄마는 水가 거의 없어. 그런데 <strong>해인이는 金이 2.7로 가장 강해</strong>.<br>
+      해인이가 가족에 가져다 주는 기운은 <strong>金(결단력·판단력)과 水(지혜·유연함)</strong>이야.<br>
+      부모에게 부족한 기운을 아이가 채워주는 아름다운 구조!
+    </div>
+  </div>
+</div>
+
+<!-- 실용 팁 -->
+<div class="section">
+  <div class="stitle"><span class="num">07</span> 가족 실용 팁</div>
+  <div class="ssub">가족 오행 밸런스에 기반한 생활 조언</div>
+
+  <div class="tip-grid">
+    <div class="tip-card">
+      <div class="tip-emoji">🌊</div>
+      <div class="tip-title">여행은 물가로</div>
+      <div class="tip-desc">가족 전체에 水가 부족(7%). 바다·호수·계곡 여행이 가족에게 좋은 충전. 해인이는 Water 일간이라 특히 물가에서 에너지를 얻음</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-emoji">🏠</div>
+      <div class="tip-title">집안에 물의 요소</div>
+      <div class="tip-desc">어항, 분수, 파란색 소품 등 水 기운을 상징하는 인테리어가 가족 밸런스에 도움</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-emoji">💬</div>
+      <div class="tip-title">깊은 대화 시간</div>
+      <div class="tip-desc">木이 넘치면 "하자! 가자! 도전!"만 있고 쉬는 법을 잊음. 일주일에 한 번은 가족이 조용히 이야기하는 시간을 갖기</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-emoji">👩‍👧</div>
+      <div class="tip-title">엄마가 핵심 양육자</div>
+      <div class="tip-desc">엄마와 해인이는 서로가 서로의 용신. 엄마가 곁에 있는 것 자체가 아이에게 최고의 교육이자 치유</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-emoji">👨‍👧</div>
+      <div class="tip-title">아빠는 사회성 담당</div>
+      <div class="tip-desc">아빠(火)→아기(水)는 관성 관계. 아빠가 사회 규칙·예절·책임감을 가르쳐주면 아이가 자연스럽게 수용함</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-emoji">🎨</div>
+      <div class="tip-title">예술 활동 함께</div>
+      <div class="tip-desc">세 사람 모두 木이 강해서 창의적 활동에 시너지. 함께 그림 그리기, 음악 듣기, 요리하기가 가족 유대를 높임</div>
+    </div>
+  </div>
+</div>
+
+<!-- 총평 -->
+<div class="section">
+  <div class="banner">
+    <div class="banner-text">
+      <strong>태양(아빠)</strong>이 세상을 밝히고,<br>
+      <strong>큰나무(엄마)</strong>가 그 빛 아래서 자라며,<br>
+      <strong>이슬(해인)</strong>이 나무를 적시고 세상을 맑게 해주는 가족.<br><br>
+      엄마와 해인이는 서로가 서로의 용신 —<br>
+      <strong>함께 있는 것만으로 서로를 완성시키는 관계.</strong><br><br>
+      해인이가 가족에 가져다 주는 <strong>金(결단)과 水(지혜)</strong>는<br>
+      부모에게 부족했던 기운을 채워주는 선물.<br><br>
+      <span style="font-size:20px">이 가족, 참 잘 맞아. 🎉</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  본 분석은 사주명리학의 일반적 원리를 기반으로 한 참고 자료입니다.<br>
+  만세력 기준점: 2000-01-01=戊午 (ICS+척척사주 교차검증)<br>
+  아빠 사주는 입춘(1989.2.4) 전 출생이므로 1988 戊辰년 기준
+</div>
+
+</div>
+</body>
+</html>
